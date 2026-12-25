@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>STRIDER LOG</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="STRIDER LOG">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0a0b0d">
+<link id="app-icon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%230a0b0d'/%3E%3Crect x='14' y='14' width='152' height='152' rx='28' fill='none' stroke='%23272b33' stroke-width='4'/%3E%3Cpath d='M98 36L52 98h36L78 144l50-62H92l6-46z' fill='%23ff5a1f'/%3E%3C/svg%3E">
+<link id="apple-icon" rel="apple-touch-icon">
+<meta name="claude:search" content="A weight training log with a nine-week plan. Check off exercises, record weights and body weight, and review weekly progress. Works on phone and computer.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f2f4;--s1:#fff;--s2:#e8eaee;--bd:#d9dce2;--tx:#14171c;--mu:#6a7380;--ac:#e8470f;--ac2:#2a62e0;--ok:#12915e;--gd:#a9780a;--dn:#c9263f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0b0d;--s1:#121418;--s2:#1b1e24;--bd:#272b33;--tx:#eceff4;--mu:#7f8895;--ac:#ff5a1f;--ac2:#4d8dff;--ok:#3ddc97;--gd:#f0c24b;--dn:#ff4d63}}
+:root[data-theme="dark"]{--bg:#0a0b0d;--s1:#121418;--s2:#1b1e24;--bd:#272b33;--tx:#eceff4;--mu:#7f8895;--ac:#ff5a1f;--ac2:#4d8dff;--ok:#3ddc97;--gd:#f0c24b;--dn:#ff4d63}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--bg);color:var(--tx);font-family:'Barlow Condensed','PingFang TC','Noto Sans TC',sans-serif;font-size:16px;max-width:560px;margin:0 auto;display:flex;flex-direction:column;overflow:hidden}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.i{display:inline-block;vertical-align:-4px}
+header{padding:12px 16px 10px;border-bottom:1px solid var(--bd);background:var(--s1)}
+.top{display:flex;align-items:center;gap:12px}
+.rk{width:44px;height:44px;border:1px solid var(--ac);color:var(--ac);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.xp{flex:1;min-width:0}.xp .n{font-size:13px;letter-spacing:3px;color:var(--mu);font-weight:600;display:flex;justify-content:space-between}
+.xp .n b{color:var(--tx);letter-spacing:2px;font-size:17px}
+.bar{height:4px;background:var(--s2);margin-top:6px;position:relative}.bar i{display:block;height:100%;background:var(--ac);transition:width .5s}
+.str{display:flex;align-items:center;gap:3px;color:var(--ac)}.str b{font:500 22px 'IBM Plex Mono',monospace;color:var(--tx)}
+.sy{display:flex;align-items:center;gap:5px;font-size:11px;letter-spacing:1px;color:var(--mu);margin-top:8px}.sy i{width:6px;height:6px;border-radius:50%;background:var(--mu)}.sy.ok i{background:var(--ok)}.sy.err i{background:var(--dn)}.sy.sync i{background:var(--ac2)}
+.wk{display:flex;gap:2px;margin-top:8px;overflow-x:auto}
+.wk button{flex:1;min-width:27px;height:30px;border:1px solid var(--bd);background:none;color:var(--mu);font:500 12px 'IBM Plex Mono',monospace;position:relative}
+.wk button.on{border-color:var(--ac);color:var(--tx);background:var(--s2)}
+.wk button.dn{background:var(--ok);border-color:var(--ok);color:var(--bg)}.wk button.dl{border-style:dashed}
+.wk button.p::after{content:'';position:absolute;left:3px;right:3px;bottom:2px;height:2px;background:var(--ok)}
+main{flex:1;overflow-y:auto;padding:14px 16px 100px}
+.hero{display:flex;align-items:center;gap:16px;padding:16px;background:var(--s1);border:1px solid var(--bd);border-left:3px solid var(--ac);margin-bottom:12px}
+.ring{position:relative;width:84px;height:84px;flex-shrink:0}.ring svg{transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.ring .c b{font:500 24px 'IBM Plex Mono',monospace}.ring .c small{font-size:10px;letter-spacing:2px;color:var(--mu);margin-top:3px}
+.k{font-size:12px;letter-spacing:3px;color:var(--mu);font-weight:600}.hero h2{font-size:38px;line-height:1;letter-spacing:2px;font-weight:700;margin:3px 0}.sub{font-size:14px;color:var(--mu)}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;padding:9px 2px 8px;border:1px solid var(--bd);background:var(--s1);color:var(--mu);font-family:inherit;font-weight:700;font-size:17px;letter-spacing:2px;position:relative}
+.tabs button.on{border-color:var(--ac);color:var(--tx)}.tabs small{display:block;font-size:11px;font-weight:500;letter-spacing:1px}
+.tabs .ck{position:absolute;top:5px;right:6px;color:var(--ok)}
+.ex{display:flex;gap:12px;background:var(--s1);border:1px solid var(--bd);padding:13px 14px;margin-bottom:8px;position:relative;border-left:3px solid var(--bd);transition:.2s}
+.ex.nx{border-left-color:var(--ac)}.ex.done{border-left-color:var(--ok);background:var(--s2)}
+.idx{font:500 13px 'IBM Plex Mono',monospace;color:var(--mu);padding-top:5px;width:20px;flex-shrink:0}
+.m{flex:1;min-width:0}.nm{font-weight:700;font-size:20px;line-height:1.15;padding-right:56px;letter-spacing:.5px}
+.sp{color:var(--mu);font-size:14px;margin-top:3px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:2px;font-size:12px;font-weight:700;letter-spacing:1px;padding:1px 6px;border:1px solid var(--bd);color:var(--mu)}
+.chip.up{color:var(--ac2);border-color:var(--ac2)}.chip.ov{color:var(--gd);border-color:var(--gd)}
+.row{display:flex;align-items:flex-end;gap:10px;margin-top:10px}
+.tg{line-height:.9}.tg b{font:500 40px 'IBM Plex Mono',monospace;letter-spacing:-1px}.tg small{display:block;font-size:11px;letter-spacing:2px;color:var(--mu);margin-top:4px}
+.ex.done .tg b{color:var(--mu)}
+.set{border:1px dashed var(--ac);background:none;color:var(--ac);font-family:inherit;font-size:15px;font-weight:700;letter-spacing:2px;padding:9px 12px}
+.stp{display:flex;align-items:stretch;margin-left:auto;border:1px solid var(--bd)}
+.stp button{width:34px;border:0;background:var(--s2);color:var(--tx);display:flex;align-items:center;justify-content:center}.stp button:active{background:var(--bd)}
+.stp span{min-width:56px;display:flex;align-items:center;justify-content:center;font:500 15px 'IBM Plex Mono',monospace}.stp span.g{color:var(--mu)}
+.chk{width:46px;height:46px;border:1.5px solid var(--bd);background:none;color:var(--bd);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.15s}
+.ex.nx .chk{border-color:var(--ac);color:var(--ac)}.chk.on{background:var(--ok);border-color:var(--ok);color:var(--bg);animation:pop .3s}
+.tools{position:absolute;top:6px;right:6px;display:flex}.tools button{border:0;background:none;color:var(--mu);padding:6px;display:flex}
+.btn{border:1px solid var(--bd);background:none;color:var(--tx);font-family:inherit;font-size:16px;font-weight:700;letter-spacing:2px;padding:10px 14px}
+.btn.p{border-color:var(--ac);color:var(--ac)}.btn.d{border-color:var(--dn);color:var(--dn)}.big{width:100%;margin-top:8px;padding:13px}
+.fin{background:var(--ac);border-color:var(--ac);color:#fff}.fin.off{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.card{background:var(--s1);border:1px solid var(--bd);padding:14px;margin-bottom:12px}
+.card h3{font-size:13px;letter-spacing:4px;color:var(--mu);font-weight:600;margin-bottom:10px;display:flex;justify-content:space-between}
+.num{font:500 38px 'IBM Plex Mono',monospace;line-height:1}
+.hm{display:grid;grid-template-columns:20px repeat(14,1fr);gap:3px;align-items:center;font-size:12px;color:var(--mu)}
+.hm i{aspect-ratio:1;border:1px solid var(--bd);display:block}.hm i.d{background:var(--ok);border-color:var(--ok)}.hm i.t{border-color:var(--ac);border-width:2px}.hm i.m{background:var(--dn);opacity:.35;border-color:var(--dn)}
+.bg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.b{text-align:center;padding:10px 2px 8px;border:1px solid var(--bd);color:var(--mu);opacity:.45}.b.ok{opacity:1;color:var(--gd);border-color:var(--gd)}.b small{display:block;font-size:12px;letter-spacing:1px;font-weight:600;margin-top:2px;color:var(--tx)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:5px;text-align:left;border-bottom:1px solid var(--bd);font-weight:500}th{color:var(--mu);font-size:12px;letter-spacing:2px}
+.inp,td input{width:84px;padding:6px 8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:15px 'IBM Plex Mono',monospace;border-radius:0}
+.muted{color:var(--mu);font-size:14px;line-height:1.6}
+.sec{display:flex;gap:8px;margin-top:8px}.sec .btn{flex:1;font-size:14px;padding:9px 4px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;display:flex;background:var(--s1);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;padding:10px 0 9px;border:0;background:none;color:var(--mu);font:700 13px inherit;font-family:inherit;letter-spacing:3px}
+nav button .i{display:block;margin:0 auto 2px}nav button.on{color:var(--ac)}
+.mk{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:16px;z-index:30}
+.md{background:var(--s1);border:1px solid var(--bd);border-top:3px solid var(--ac);padding:16px;width:100%;max-width:440px;max-height:92%;overflow-y:auto}
+.h2{font-size:24px;letter-spacing:2px;margin-bottom:6px}
+.md label{display:block;font-size:13px;color:var(--mu);margin:10px 0 3px;letter-spacing:1px}.md input,.md textarea{width:100%;padding:9px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:16px 'IBM Plex Mono',monospace;border-radius:0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pv{font-size:12px;color:var(--mu);line-height:1.9;margin-top:10px}.pv b{color:var(--ac);font-weight:500}
+.act{display:flex;gap:8px;margin-top:16px}.act .btn{flex:1}
+.sh{font-size:13px;letter-spacing:3px;color:var(--ac);margin:14px 0 4px;font-weight:700}
+.sr{display:grid;grid-template-columns:1fr 78px 64px;gap:6px;align-items:center;padding:4px 0;border-bottom:1px solid var(--bd);font-size:15px}.sr input{padding:6px;font-size:14px}
+.cf{position:fixed;width:3px;height:11px;pointer-events:none;z-index:40;animation:cf .8s ease-out forwards}
+.fx{position:fixed;font:500 15px 'IBM Plex Mono',monospace;color:var(--ac);pointer-events:none;z-index:40;animation:fl .9s ease-out forwards}
+.toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 76px);left:50%;transform:translateX(-50%);background:var(--s1);border:1px solid var(--ac);border-left:3px solid var(--ac);color:var(--tx);padding:11px 20px;font-weight:700;letter-spacing:3px;font-size:15px;z-index:50;animation:tst 2.4s forwards;white-space:nowrap}
+@keyframes cf{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+@keyframes fl{to{transform:translateY(-52px);opacity:0}}
+@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes tst{0%{opacity:0;transform:translate(-50%,-12px)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+.wr{margin-top:10px}.wh{font-weight:700;font-size:14px}.wh small{color:var(--mu);font-weight:400;margin-left:8px}
+.wd{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:4px}.wd button{border:1px solid var(--bd);background:none;color:var(--tx);padding:8px 2px;font:inherit;font-size:13px;cursor:pointer}
+.wd button b{display:block;font-size:15px}.wd .d{background:var(--ok);border-color:var(--ok);color:#fff}.wd .m{border-color:var(--dn);color:var(--dn)}.wd .t{border:2px solid var(--ac)}
+#lock{position:fixed;inset:0;z-index:100;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;padding-top:calc(env(safe-area-inset-top,0px) + 24px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 24px)}
+#lock.on{display:flex}
+.lk-box{width:100%;max-width:300px;text-align:center}
+.lk-logo{width:56px;height:56px;border:1.5px solid var(--ac);color:var(--ac);display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.lk-t{font-size:28px;font-weight:700;letter-spacing:4px}
+.lk-sub{font-size:13px;color:var(--mu);letter-spacing:1.5px;margin-top:4px}
+.pin-d{height:52px;margin:20px 0 6px;border:1px solid var(--bd);background:var(--s1);display:flex;align-items:center;justify-content:center;gap:10px;font:500 24px 'IBM Plex Mono',monospace;letter-spacing:4px}
+.pin-d.shk{animation:shk .35s;border-color:var(--dn)}
+.pin-d i{width:11px;height:11px;border-radius:50%;background:var(--ac);display:inline-block}
+.pin-err{height:20px;font-size:13px;color:var(--dn);letter-spacing:1px;margin-bottom:10px}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pad button{height:60px;border:1px solid var(--bd);background:var(--s1);color:var(--tx);font:500 24px 'IBM Plex Mono',monospace;cursor:pointer;user-select:none;-webkit-user-select:none;transition:.1s}
+.pad button:active{background:var(--s2);border-color:var(--ac);transform:scale(.97)}
+.pad button.fn{font-family:inherit;font-size:16px;font-weight:700;letter-spacing:2px;color:var(--mu)}
+.lk-go{width:100%;margin-top:12px;height:50px;border:1px solid var(--ac);background:var(--ac);color:#fff;font:700 18px inherit;letter-spacing:4px;cursor:pointer}
+.lk-go:active{opacity:.85}
+@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+</style>
+</head>
+<body>
+<div id="lock">
+  <div class="lk-box">
+    <div class="lk-logo"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6L13 3z"/></svg></div>
+    <div class="lk-t">STRIDER LOG</div>
+    <div class="lk-sub">請輸入數字密碼（每台裝置僅需輸入一次）</div>
+    <div class="pin-d" id="pin-d"></div>
+    <div class="pin-err" id="pin-err"></div>
+    <div class="pad">
+      <button onclick="pinKey('1')">1</button><button onclick="pinKey('2')">2</button><button onclick="pinKey('3')">3</button>
+      <button onclick="pinKey('4')">4</button><button onclick="pinKey('5')">5</button><button onclick="pinKey('6')">6</button>
+      <button onclick="pinKey('7')">7</button><button onclick="pinKey('8')">8</button><button onclick="pinKey('9')">9</button>
+      <button class="fn" onclick="pinClr()">清除</button><button onclick="pinKey('0')">0</button><button class="fn" onclick="pinDel()">⌫</button>
+    </div>
+    <button class="lk-go" onclick="pinSubmit()">進入</button>
+  </div>
+</div>
+<header>
+  <div class="top">
+    <div class="rk" id="rk"></div>
+    <div class="xp"><div class="n"><b id="rank"></b><span class="mono" id="xpn"></span></div><div class="bar"><i id="xpb"></i></div></div>
+    <div class="str" id="strk"></div>
+  </div>
+  <div class="wk" id="wk"></div>
+  <div class="sy" id="sy" onclick="hasSync()?initDb(true):setTab('pg')" style="cursor:pointer"><i></i><span></span></div>
+</header>
+<main id="view"></main>
+<nav>
+  <button id="n-tr" onclick="setTab('tr')"></button>
+  <button id="n-pg" onclick="setTab('pg')"></button>
+</nav>
+<script>
+const NW=9,TOTAL=25,FIRST=new Date(2026,11,25),OFF={mon:0,wed:2,fri:4},LVX=300,KEY='strider_plan1225',SYNC_KEY='strider_sync_cfg',UNLOCK_KEY='strider_unlocked_v1';
+// 若要部署成公開連結讓所有裝置免填網址與 Key，可將 Supabase Project URL 與 anon public key 填在下方：
+const SB_URL='https://vuoobrmvoliugpfueqop.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZ1b29icm12b2xpdWdwZnVlcW9wIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NjExMTMsImV4cCI6MjExMjEzNzExM30.obSbMsA66Fv4guV0qAShfcwaBEBefIq3sAzVyML15C8';
+// 可設定數字密碼（例如 '1225'）；若留空 ''，則首次輸入的數字密碼會直接作為跨裝置同步代碼
+const APP_PIN='';
+const P={
+ check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',
+ edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ flame:'<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.2 2-4.2.3 1.5 1 2.2 2 2.2-.5-2.3-.5-5 1-7.8z"/>',
+ bolt:'<path d="M13 3L5 13.5h6L10 21l8-10.5h-6L13 3z"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',
+ flag:'<path d="M6 21V4M6 5h11l-2.5 4L17 13H6"/>',up:'<path d="M7 14l5-5 5 5"/>',
+ star:'<path d="M12 6l1.9 4 4.4.5-3.3 3 .9 4.4L12 15.6 8.1 17.9 9 13.5 5.7 10.5l4.4-.5z"/>'
+};
+const ic=(n,s)=>`<svg class="i" viewBox="0 0 24 24" width="${s||20}" height="${s||20}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">${P[n]}</svg>`;
+const chev=t=>`<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square">${Array.from({length:t},(_,i)=>`<path d="M4 ${19-i*3.6}l8-4.6 8 4.6"/>`).join('')}</svg>`;
+const badge=(g,on,l)=>`<div class="b ${on?'ok':''}"><svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7z" ${on?'fill="currentColor" fill-opacity=".14"':''}/><g transform="translate(6 6) scale(.5)" stroke-width="2.6">${g}</g></svg><small>${l}</small></div>`;
+const num=t=>`<text x="12" y="17" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor" stroke="none" font-family="IBM Plex Mono,monospace">${t}</text>`;
+
+const DEF=[
+ {id:'mon',n:'週一',t:'PUSH · 肩胸三頭',ex:[['啞鈴側平舉',6,'12–20',5,.4,1],['機械肩推',3,'8–10',20,1.5,2.5],['上斜啞鈴臥推',3,'8–10',14,1,2],['過頭繩索三頭伸展',4,'10–12',12.5,1,1.25],['繩索三頭下壓',3,'12',17.5,1.25,2.5]]},
+ {id:'wed',n:'週三',t:'PULL · 背後束二頭',ex:[['寬握滑輪下拉',4,'8–10',35,2,2.5],['坐姿划船',4,'8–10',35,2,2.5],['單臂啞鈴划船',3,'10–12',16,1.25,2],['反向飛鳥',3,'12–15',20,1,2.5],['上斜啞鈴彎舉',4,'10–12',7,.5,1],['錘式彎舉',3,'10–12',8,.5,1]]},
+ {id:'fri',n:'週五',t:'UPPER · 肩與手臂',ex:[['繩索側平舉',6,'15–20',3.75,.25,1.25],['啞鈴彎舉',4,'10–12',8,.5,1],['繩索三頭下壓',3,'12–15',15,1,2.5],['繩索夾胸',3,'12–15',7.5,.6,1.25],['窄握下拉',3,'10–12',30,1.75,2.5],['過頭繩索三頭伸展',3,'10–12',12.5,.75,1.25]]}
+];
+const TOT=['機械肩推','過頭繩索三頭伸展','繩索三頭下壓','寬握滑輪下拉','坐姿划船','反向飛鳥','窄握下拉'];
+const ONE=['啞鈴側平舉','上斜啞鈴臥推','單臂啞鈴划船','上斜啞鈴彎舉','錘式彎舉','啞鈴彎舉','繩索側平舉','繩索夾胸'];
+const unit=n=>TOT.includes(n)?'總重':ONE.includes(n)?'單邊':'目標';
+let uid=0;const nid=()=>'e'+Date.now().toString(36)+(uid++);
+const mkDays=()=>DEF.map(d=>({id:d.id,n:d.n,t:d.t,ex:d.ex.map(e=>({id:nid(),name:e[0],sets:e[1],reps:e[2],base:e[3],inc:e[4],step:e[5]}))}));
+const fresh=()=>({days:mkDays(),deload:0,start:'2026-12-21',bw0:60,bwG:63.5,done:{},act:{},sess:{},bw:{},setupDone:true,t:0});
+let S=fresh(),cw=1,cd='fri',tab='tr',syncT=null,syncBusy=false;
+const getSyncCfg=()=>{
+  let c={url:'',key:'',code:''};
+  try{const r=localStorage.getItem(SYNC_KEY);if(r)c=Object.assign(c,JSON.parse(r));}catch(e){}
+  return {url:(c.url||SB_URL||'').trim().replace(/\/+$/,''),key:(c.key||SB_KEY||'').trim(),code:(c.code||'').trim()};
+};
+const saveSyncCfg=c=>{try{localStorage.setItem(SYNC_KEY,JSON.stringify(c));}catch(e){}};
+const hasSync=()=>{const c=getSyncCfg();return !!(c.url&&c.key&&c.code);};
+const valid=p=>p&&typeof p.start==='string'&&Array.isArray(p.days)&&p.days.length&&p.days.every(d=>d&&d.id in OFF&&typeof d.t==='string'&&typeof d.n==='string'&&Array.isArray(d.ex));
+function loadLocal(){
+  for(const k of [KEY]){try{const r=localStorage.getItem(k);if(r){const p=JSON.parse(r);if(valid(p)){S=Object.assign(fresh(),p);if(k!==KEY)S.setupDone=false;return;}}}catch(e){}}
+}
+loadLocal();
+const getStart=()=>{const [y,m,d]=S.start.split('-').map(Number);return new Date(y,m-1,d);};
+const calcCw=()=>Math.min(NW,Math.max(1,Math.floor((Date.now()-getStart())/864e5/7)+1));
+cw=calcCw();
+{const g=[,'mon',,'wed',,'fri'][new Date().getDay()];if(g&&S.days.some(d=>d.id===g))cd=g;}
+
+function setStatus(s,msg){const e=document.getElementById('sy');if(!e)return;e.className='sy '+s;e.querySelector('span').textContent=msg||{ok:'已同步到雲端',sync:'同步中…',local:'未設定雲端同步（僅存本機）',err:'雲端同步失敗，已保存在本機'}[s];}
+function persist(){S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}clearTimeout(syncT);if(hasSync()){setStatus('sync');syncT=setTimeout(pushDb,700);}}
+function sbHeaders(c,extra){return Object.assign({'apikey':c.key,'Authorization':'Bearer '+c.key,'Content-Type':'application/json'},extra||{});}
+async function pushDb(){
+  const c=getSyncCfg();if(!c.url||!c.key||!c.code){setStatus('local');return false;}
+  try{
+    setStatus('sync');
+    const res=await fetch(`${c.url}/rest/v1/strider_logs?on_conflict=id`,{
+      method:'POST',
+      headers:sbHeaders(c,{'Prefer':'resolution=merge-duplicates,return=minimal'}),
+      body:JSON.stringify({id:c.code,data:S,updated_at:S.t||Date.now()})
+    });
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    setStatus('ok');return true;
+  }catch(e){setStatus('err');return false;}
+}
+async function initDb(showToast){
+  const c=getSyncCfg();
+  if(!c.url||!c.key||!c.code){setStatus('local');maybeSetup();return;}
+  if(syncBusy)return;
+  syncBusy=true;setStatus('sync');
+  try{
+    const res=await fetch(`${c.url}/rest/v1/strider_logs?id=eq.${encodeURIComponent(c.code)}&select=data,updated_at`,{
+      headers:sbHeaders(c)
+    });
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const rows=await res.json();
+    if(rows&&rows.length){
+      const row=rows[0],r=typeof row.data==='string'?JSON.parse(row.data):row.data,rt=row.updated_at||(r&&r.t)||0;
+      if(valid(r)&&rt>(S.t||0)){
+        S=Object.assign(fresh(),r,{t:rt});
+        try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
+        cw=calcCw();render();
+        if(showToast)toast('已從雲端更新資料');
+      }else if((S.t||0)>rt){
+        await pushDb();
+        if(showToast)toast('已將本機資料上傳雲端');
+      }else if(showToast){
+        toast('資料已是最新');
+      }
+      setStatus('ok');
+    }else{
+      if(S.t){await pushDb();if(showToast)toast('已建立雲端同步資料');}
+      else setStatus('ok');
+    }
+    maybeSetup();
+  }catch(e){setStatus('err');if(showToast)toast('同步失敗，請檢查設定');}
+  finally{syncBusy=false;}
+}
+
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>n==null||isNaN(n)?'—':String(Number(n.toFixed(2)));
+const md=d=>(d.getMonth()+1)+'/'+d.getDate();
+const dateOf=(w,id)=>new Date(getStart().getTime()+((w-1)*7+(OFF[id]||0))*864e5);
+const wkRange=w=>md(w===1?FIRST:dateOf(w,'mon'))+'–'+md(new Date(dateOf(w,'mon').getTime()+6*864e5));
+const eff=w=>{const dl=+S.deload;return !dl?w:(w<dl?w:w-1)};
+/* 非線性漸進：第 1、2 週用起始重量，之後增幅逐週遞減 */
+const FAC=[1,1,1,.8,.7,.6,.5];
+const gain=w=>{let g=0;for(let i=0;i<eff(w)-2;i++)g+=FAC[i]!==undefined?FAC[i]:.5;return g;};
+const weightFor=(ex,w)=>{if(ex.base==null||ex.base==='')return null;const st=ex.step||.5;return Math.max(0,Math.round((+ex.base+(+ex.inc)*gain(w))/st)*st)};
+const inPlan=(w,id)=>dateOf(w,id)>=FIRST;
+const setsFor=(ex,w)=>(+S.deload===w)?Math.max(1,Math.round(ex.sets*.6)):+ex.sets;
+const weekPlanCount=w=>S.days.filter(d=>inPlan(w,d.id)).length;
+const sessDone=()=>Object.values(S.sess).filter(Boolean).length;
+const weekSess=w=>S.days.filter(d=>inPlan(w,d.id)&&S.sess[w+'|'+d.id]).length;
+function findEx(id){for(const d of S.days){const e=d.ex.find(x=>x.id===id);if(e)return [d,e];}return [null,null];}
+const over=(id,w)=>{const e=findEx(id)[1];if(!e)return false;const t=weightFor(e,w),a=S.act[w+'|'+id];return t!=null&&a!==undefined&&a>t+.01;};
+function xp(){let x=0;for(const k in S.done){if(!S.done[k])continue;const [w,id]=k.split('|');if(!findEx(id)[1])continue;x+=10;if(over(id,+w))x+=15;}
+ x+=sessDone()*30;for(let w=1;w<=NW;w++)if(weekSess(w)>=weekPlanCount(w))x+=50;return x;}
+const RANKS=[[1,'RECRUIT'],[3,'SOLDIER'],[6,'ELITE'],[9,'OPERATIVE'],[12,'LEGEND']];
+const tierOf=l=>RANKS.filter(r=>l>=r[0]).length;
+function streak(){
+  const seq=[];for(let w=1;w<=NW;w++)S.days.forEach(d=>{if(inPlan(w,d.id))seq.push({k:w+'|'+d.id,t:dateOf(w,d.id).getTime()});});
+  const n=new Date();n.setHours(0,0,0,0);const today=n.getTime();let ni=-1,last=-1;
+  seq.forEach((s,i)=>{if(s.t<=today)ni=i;if(S.sess[s.k])last=i;});
+  let c=0;for(let i=Math.max(ni,last);i>=0;i--){if(S.sess[seq[i].k])c++;else if(seq[i].t===today)continue;else break;}return c;}
+
+function renderHead(){
+  const x=xp(),l=Math.floor(x/LVX)+1,t=tierOf(l);
+  document.getElementById('rk').innerHTML=chev(t);
+  document.getElementById('rank').textContent=RANKS[t-1][1]+' · LV '+l;
+  document.getElementById('xpn').textContent=(x%LVX)+' / '+LVX+' XP';
+  document.getElementById('xpb').style.width=((x%LVX)/LVX*100)+'%';
+  document.getElementById('strk').innerHTML=ic('flame',24)+`<b>${streak()}</b>`;
+  document.getElementById('wk').innerHTML=Array.from({length:NW},(_,i)=>{const w=i+1,n=weekSess(w),req=weekPlanCount(w);
+    return `<button class="${[w===cw?'on':'',n>=req?'dn':'',w===+S.deload?'dl':'',n&&n<req?'p':''].join(' ')}" onclick="setWeek(${w})">${w}</button>`}).join('');
+  document.getElementById('n-tr').innerHTML=ic('bolt',22)+'TRAIN';
+  document.getElementById('n-pg').innerHTML=ic('chart',22)+'STATS';
+}
+const setWeek=w=>{cw=w;render();},setTab=t=>{tab=t;render();},setDay=d=>{cd=d;render();};
+function render(){
+  renderHead();
+  ['tr','pg'].forEach(t=>document.getElementById('n-'+t).className=t===tab?'on':'');
+  document.getElementById('view').innerHTML=tab==='tr'?viewTrain():viewProg();
+}
+function viewTrain(){
+  const avail=S.days.filter(d=>inPlan(cw,d.id));
+  const day=avail.find(d=>d.id===cd)||avail[0]||S.days[0];cd=day.id;
+  const n=day.ex.length,dn=day.ex.filter(e=>S.done[cw+'|'+e.id]).length,p=n?dn/n:0,C=2*Math.PI*36,dl=+S.deload===cw;
+  const [t1,t2]=day.t.split(' · ');
+  const nxi=day.ex.findIndex(e=>!S.done[cw+'|'+e.id]);
+  const miss=S.days.reduce((a,d)=>a+d.ex.filter(e=>e.base==null).length,0);
+  const hero=`<div class="hero"><div class="ring"><svg width="84" height="84"><circle cx="42" cy="42" r="36" fill="none" stroke="var(--s2)" stroke-width="6"/><circle cx="42" cy="42" r="36" fill="none" stroke="${p>=1?'var(--ok)':'var(--ac)'}" stroke-width="6" stroke-dasharray="${p*C} ${C}" style="transition:.5s"/></svg><div class="c"><b>${dn}/${n}</b><small>DONE</small></div></div>
+   <div><div class="k">WEEK ${cw} · ${wkRange(cw)}</div><h2>${esc(t1)}</h2><div class="sub">${esc(t2||'')} · 本週 ${weekSess(cw)}/${weekPlanCount(cw)} 場${dl?' · 減量週（組數 ×0.6、重量不加）':''}</div></div></div>`;
+  const tabs=`<div class="tabs">${avail.map(d=>`<button class="${d.id===cd?'on':''}" onclick="setDay('${d.id}')">${esc(d.n)}<small>${esc(d.t.split(' · ')[0])}</small>${S.sess[cw+'|'+d.id]?'<span class="ck">'+ic('check',14)+'</span>':''}</button>`).join('')}</div>`;
+  const warn=miss?`<button class="set big" style="margin:0 0 10px" onclick="setupModal()">${miss} 個動作還沒設定起始重量 · 點此設定</button>`:'';
+  const list=day.ex.map((ex,i)=>{
+    const k=cw+'|'+ex.id,w=weightFor(ex,cw),a=S.act[k],pw=cw>1?weightFor(ex,cw-1):w,dlt=(w!=null&&pw!=null)?w-pw:0;
+    const df=(a!==undefined&&w!=null)?Math.round((a-w)*100)/100:0;
+    const chip=df?`<span class="chip ${df>0?'ov':''}">${df>0?'+':'-'}${fmt(Math.abs(df))}</span>`:(dlt>.01?`<span class="chip up">${ic('up',14)}${fmt(dlt)}</span>`:'');
+    const cur=a!==undefined?a:w;
+    return `<div class="ex ${S.done[k]?'done':'nx'}"><div class="idx">${String(i+1).padStart(2,'0')}</div><div class="m">
+     <div class="nm">${esc(ex.name)}</div><div class="sp"><span>${setsFor(ex,cw)} 組 × ${esc(ex.reps)} 下</span>${chip}</div>
+     <div class="row">${w==null?`<button class="set" onclick="editEx('${ex.id}')">設定重量</button>`:`<div class="tg"><b>${fmt(w)}</b><small>KG · ${unit(ex.name)}</small></div>`}
+      <div class="stp"><button onclick="step('${ex.id}',-1)">${ic('minus',16)}</button><span class="${a===undefined?'g':''}">${fmt(cur)}</span><button onclick="step('${ex.id}',1)">${ic('plus',16)}</button></div>
+      <button class="chk ${S.done[k]?'on':''}" onclick="togDone('${ex.id}',event)">${ic('check',24)}</button></div></div>
+     <div class="tools"><button onclick="editEx('${ex.id}')">${ic('edit',16)}</button><button onclick="delEx('${ex.id}')">${ic('x',16)}</button></div></div>`}).join('');
+  const sd=S.sess[cw+'|'+day.id];
+  return hero+tabs+warn+(list||'<div class="muted" style="padding:20px 0;text-align:center">這天沒有動作，按下方新增。</div>')+
+   `<button class="btn big" onclick="editEx(null)">${ic('plus',16)} 新增動作</button>
+    <button class="btn big fin ${sd?'off':''}" onclick="finish(event)">${sd?'今日任務完成 · 點擊取消':'收工 · 算完成這場 +30 XP'}</button>
+    <div class="muted" style="margin-top:10px;text-align:center;font-size:13px">打勾 +10 XP · 超標 +15 · 整場 +30 · 滿週 +50</div>`;
+}
+function viewProg(){
+  const n=sessDone(),pct=Math.round(n/TOTAL*100),need=Math.ceil(TOTAL*.8),should=cw*3-2,st=streak();
+  const nw=new Date();nw.setHours(0,0,0,0);
+  let hm='';for(let w=1;w<=NW;w++){hm+=`<div class="wr"><div class="wh">第 ${w} 週<small>${wkRange(w)}</small></div><div class="wd">`+S.days.map(d=>{if(!inPlan(w,d.id))return '<span></span>';
+    const dt=dateOf(w,d.id),t=dt.getTime(),[c,l]=S.sess[w+'|'+d.id]?['d','完成']:t===nw.getTime()?['t','今天']:t<nw.getTime()?['m','漏練']:['','未到'];
+    return `<button class="${c}" onclick="go(${w},'${d.id}')">${md(dt)} ${esc(d.n.slice(1))}<b>${l}</b></button>`}).join('')+'</div></div>';}
+  const anyOver=Object.keys(S.done).some(k=>S.done[k]&&over(k.split('|')[1],+k.split('|')[0]));
+  const B=[[P.flag,'首戰',n>=1],[P.flame,'三連勝',st>=3],[P.bolt,'滿週',[...Array(NW)].some((_,i)=>weekSess(i+1)>=weekPlanCount(i+1))],[P.up+'<path d="M7 19l5-5 5 5"/>','超標',anyOver],[num('10'),'10 場',n>=10],[num('20'),'20 場',n>=20],[P.check,'達標線',n>=need],[P.star,'全勤',n>=TOTAL]];
+  const ws=Object.keys(S.bw).map(Number).filter(w=>S.bw[w]).sort((a,b)=>a-b),lw=ws.length?S.bw[ws[ws.length-1]]:null;
+  const rows=Array.from({length:NW},(_,i)=>{const w=i+1,t=+S.bw0+(+S.bwG-S.bw0)*(w-1)/(NW-1),v=S.bw[w];return `<tr><td class="mono">W${w}</td><td>${wkRange(w)}</td><td class="mono">${t.toFixed(1)}</td><td><input type="number" step="0.1" inputmode="decimal" placeholder="kg" value="${v!==undefined?v:''}" onchange="setBw(${w},this.value)"></td></tr>`}).join('');
+  return `<div class="card"><h3>EXECUTION<span class="mono">${pct}%</span></h3><div><span class="num">${n}</span> <span class="muted">/ ${TOTAL} 場</span></div>
+   <div class="bar" style="height:8px;margin:10px 0"><i style="width:${Math.min(100,pct)}%"></i><u style="position:absolute;left:80%;top:-3px;bottom:-3px;width:2px;background:var(--gd)"></u></div>
+   <div class="muted">底線 80% = ${need} 場。截至第 ${cw} 週應完成 ${should} 場，${n>=should?'目前符合進度。':'目前落後 '+(should-n)+' 場。'}</div></div>
+   <div class="card"><h3>訓練紀錄</h3>${hm}<div class="muted" style="margin-top:8px;font-size:13px">點任一天可以打開那天的課表。</div></div>
+   <div class="card"><h3>BADGES<span class="mono">${B.filter(b=>b[2]).length}/${B.length}</span></h3><div class="bg">${B.map(b=>badge(b[0],b[2],b[1])).join('')}</div></div>
+   <div class="card"><h3>BODY WEIGHT${lw!=null?`<span class="mono">距 ${S.bwG} kg 還差 ${Math.max(0,S.bwG-lw).toFixed(1)}</span>`:''}</h3><table><tr><th>週</th><th>日期</th><th>目標</th><th>實際</th></tr>${rows}</table></div>
+   <div class="card"><h3>SETTINGS</h3>
+    <div class="g2"><div><div class="muted">計畫期間</div><div>12/25 00:00 – 2/22 00:00</div></div><div><div class="muted">減量週（0＝無）</div><input class="inp" style="width:100%" type="number" min="0" max="${NW}" value="${S.deload}" onchange="setCfg('deload',this.value)"></div>
+    <div><div class="muted" style="margin-top:8px">起始體重 kg</div><input class="inp" style="width:100%" type="number" step="0.1" value="${S.bw0}" onchange="setCfg('bw0',this.value)"></div><div><div class="muted" style="margin-top:8px">目標體重 kg</div><input class="inp" style="width:100%" type="number" step="0.1" value="${S.bwG}" onchange="setCfg('bwG',this.value)"></div></div>
+    <div class="sec"><button class="btn" onclick="setupModal()">校正起始重量</button></div>
+    <div class="sec"><button class="btn" onclick="exportData()">匯出備份</button><button class="btn" onclick="importModal()">匯入備份</button></div>
+    <button class="btn d big" onclick="resetAll()">重置所有資料</button></div>
+   ${renderSyncCard()}`;
+}
+const go=(w,d)=>{cw=w;cd=d;tab='tr';render();};
+function setCfg(k,v){if(k==='start'){if(!v)return;S.start=v;cw=calcCw();}else if(k==='deload')S.deload=Math.min(NW,Math.max(0,parseInt(v)||0));else S[k]=+v||0;persist();render();}
+const setBw=(w,v)=>{if(v==='')delete S.bw[w];else S.bw[w]=+v;persist();};
+function step(id,dir){const e=findEx(id)[1],k=cw+'|'+id,cur=S.act[k]!==undefined?S.act[k]:(weightFor(e,cw)||0);S.act[k]=Math.max(0,Math.round((cur+dir*.5)*4)/4);persist();render();}
+function burst(x,y,n){n=n||16;const c=['var(--ac)','var(--tx)','var(--ac2)'];for(let i=0;i<n;i++){const p=document.createElement('i');p.className='cf';const a=Math.random()*6.28,d=40+Math.random()*90;p.style.cssText=`left:${x}px;top:${y}px;--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-30}px;--r:${a*57}deg;background:${c[i%3]}`;document.body.appendChild(p);setTimeout(()=>p.remove(),850);}}
+function fx(x,y,t){const e=document.createElement('div');e.className='fx';e.textContent=t;e.style.cssText=`left:${x-22}px;top:${y-24}px`;document.body.appendChild(e);setTimeout(()=>e.remove(),900);}
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2400);}
+const buzz=n=>{try{navigator.vibrate&&navigator.vibrate(n);}catch(e){}};
+const lvl=()=>Math.floor(xp()/LVX)+1;
+const pos=ev=>{const r=ev.currentTarget.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2];};
+function togDone(id,ev){
+  const [x,y]=pos(ev),l0=lvl(),[day,e]=findEx(id),k=cw+'|'+id,sk=cw+'|'+day.id;
+  S.done[k]=!S.done[k];
+  if(S.done[k]){const w=weightFor(e,cw);if(S.act[k]===undefined&&w!=null)S.act[k]=w;fx(x,y,'+10 XP');burst(x,y,10);buzz(20);
+    if(day.ex.every(z=>S.done[cw+'|'+z.id])&&!S.sess[sk]){S.sess[sk]=true;setTimeout(()=>{burst(innerWidth/2,innerHeight/2,36);toast('MISSION COMPLETE · +30 XP');},250);buzz([30,40,60]);if(weekSess(cw)>=weekPlanCount(cw))setTimeout(()=>toast('WEEK CLEAR · +50 XP'),1500);}}
+  else if(S.sess[sk]&&!day.ex.every(z=>S.done[cw+'|'+z.id]))S.sess[sk]=false;
+  persist();render();if(lvl()>l0)setTimeout(()=>{toast('LEVEL UP · LV '+lvl());burst(innerWidth/2,120,26);},700);
+}
+function finish(ev){const sk=cw+'|'+cd,l0=lvl();S.sess[sk]=!S.sess[sk];if(S.sess[sk]){const [x,y]=pos(ev);burst(x,y,32);toast('MISSION COMPLETE');buzz([30,40,60]);}persist();render();if(lvl()>l0)setTimeout(()=>toast('LEVEL UP · LV '+lvl()),1200);}
+
+function modal(h){closeM();const m=document.createElement('div');m.className='mk';m.id='mk';m.innerHTML='<div class="md">'+h+'</div>';document.body.appendChild(m);}
+const closeM=()=>{const m=document.getElementById('mk');if(m)m.remove();};
+function setupModal(){
+  let h='<h2 class="h2">校正起始重量</h2><p class="muted">填入你第 1 週「能做完所有組數」的實際重量（kg）。右欄是每週要增加的重量，之後各週目標都會依此推算。</p>';
+  S.days.forEach(d=>{h+=`<div class="sh">${esc(d.n)} · ${esc(d.t)}</div>`;d.ex.forEach(e=>{h+=`<div class="sr"><span>${esc(e.name)}</span><input data-b="${e.id}" type="number" step="0.5" inputmode="decimal" placeholder="W1 kg" value="${e.base==null?'':e.base}"><input data-i="${e.id}" type="number" step="0.25" inputmode="decimal" value="${e.inc}"></div>`})});
+  h+='<div class="act"><button class="btn" onclick="closeM();S.setupDone=true;persist()">稍後</button><button class="btn p" onclick="saveSetup()">儲存</button></div>';modal(h);
+}
+function saveSetup(){
+  document.querySelectorAll('[data-b]').forEach(i=>{const e=findEx(i.dataset.b)[1];if(e)e.base=i.value===''?null:+i.value;});
+  document.querySelectorAll('[data-i]').forEach(i=>{const e=findEx(i.dataset.i)[1];if(e)e.inc=+i.value||0;});
+  S.setupDone=true;persist();closeM();render();
+}
+function maybeSetup(){if(!S.setupDone&&S.days.some(d=>d.ex.some(e=>e.base==null))&&!document.getElementById('mk'))setupModal();}
+function editEx(id){
+  const e=id?findEx(id)[1]:{name:'',sets:3,reps:'8–12',base:null,inc:.5};
+  modal(`<h2 class="h2">${id?'編輯動作':'新增動作'}</h2><label>動作名稱</label><input id="f-n" value="${esc(e.name)}">
+   <div class="g2"><div><label>組數</label><input id="f-s" type="number" min="1" value="${e.sets}"></div><div><label>次數</label><input id="f-r" value="${esc(e.reps)}"></div>
+   <div><label>第 1 週重量 kg</label><input id="f-b" type="number" step="0.5" inputmode="decimal" value="${e.base==null?'':e.base}"></div><div><label>每週基本增幅 kg（後期自動遞減）</label><input id="f-i" type="number" step="0.25" inputmode="decimal" value="${e.inc}"></div></div>
+   <div class="pv" id="f-pv"></div><div class="act"><button class="btn" onclick="closeM()">取消</button><button class="btn p" onclick="saveEx(${id?`'${id}'`:'null'})">儲存</button></div>`);
+  ['f-b','f-i'].forEach(i=>document.getElementById(i).addEventListener('input',pv));pv();
+}
+function pv(){const b=document.getElementById('f-b').value,ex={base:b===''?null:+b,inc:+document.getElementById('f-i').value||0};
+  document.getElementById('f-pv').innerHTML='各週目標重量：<br>'+Array.from({length:NW},(_,i)=>`W${i+1} <b>${fmt(weightFor(ex,i+1))}</b>`).join(' · ');}
+function saveEx(id){
+  const g=i=>document.getElementById(i).value,name=g('f-n').trim();if(!name){document.getElementById('f-n').focus();return;}
+  const o={name,sets:Math.max(1,parseInt(g('f-s'))||1),reps:g('f-r').trim()||'-',base:g('f-b')===''?null:+g('f-b'),inc:+g('f-i')||0};
+  if(id)Object.assign(findEx(id)[1],o);else S.days.find(d=>d.id===cd).ex.push(Object.assign({id:nid()},o));
+  persist();closeM();render();
+}
+function delEx(id){const e=findEx(id)[1];
+  modal(`<h2 class="h2">刪除動作</h2><p class="muted">確定刪除「${esc(e.name)}」？這個動作的各週重量與記錄都會一併移除。</p><div class="act"><button class="btn" onclick="closeM()">取消</button><button class="btn d" onclick="doDel('${id}')">刪除</button></div>`);}
+function doDel(id){const d=findEx(id)[0];d.ex=d.ex.filter(x=>x.id!==id);persist();closeM();render();}
+function resetAll(){modal(`<h2 class="h2">重置所有資料</h2><p class="muted">動作、重量、完成記錄、XP 與體重都會清空，雲端的備份也會一併被覆蓋，無法復原。</p><div class="act"><button class="btn" onclick="closeM()">取消</button><button class="btn d" onclick="S=fresh();persist();closeM();render();maybeSetup();">重置</button></div>`);}
+async function exportData(){
+  const txt=JSON.stringify(S);
+  try{const d=await claude.use('downloads');if(d){await d.save({filename:'strider-log-backup.json',data:txt});return;}}catch(e){}
+  modal(`<h2 class="h2">備份內容</h2><p class="muted">複製下方全部文字存起來。</p><textarea rows="8" readonly onclick="this.select()">${esc(txt)}</textarea><div class="act"><button class="btn" onclick="closeM()">關閉</button></div>`);
+}
+function importModal(){modal(`<h2 class="h2">匯入備份</h2><p class="muted">貼上先前匯出的內容，會覆蓋目前所有資料。</p><textarea id="imp" rows="8"></textarea><div class="act"><button class="btn" onclick="closeM()">取消</button><button class="btn p" onclick="doImport()">匯入</button></div>`);}
+function doImport(){try{const o=JSON.parse(document.getElementById('imp').value);if(!o||!Array.isArray(o.days))throw 0;S=Object.assign(fresh(),o);cw=calcCw();persist();closeM();render();toast('IMPORT OK');}catch(e){toast('格式錯誤');}}
+
+function renderSyncCard(){
+  const c=getSyncCfg();
+  return `<div class="card"><h3>CLOUD SYNC · SUPABASE<span class="mono">${hasSync()?'ON':'OFF'}</span></h3>
+   <p class="muted">在不同裝置輸入相同的「同步代碼」即可共用進度。${SB_URL&&SB_KEY?'':'需先填入 Supabase URL 與 Anon Key（或寫入程式碼的 SB_URL / SB_KEY）。'}</p>
+   ${SB_URL?'':`<label style="display:block;font-size:12px;color:var(--mu);margin:8px 0 3px">Supabase URL</label><input id="sy-u" class="inp" style="width:100%" placeholder="https://xxxx.supabase.co" value="${esc(c.url)}">`}
+   ${SB_KEY?'':`<label style="display:block;font-size:12px;color:var(--mu);margin:8px 0 3px">Supabase Anon Key</label><input id="sy-k" class="inp" style="width:100%" type="password" placeholder="eyJ..." value="${esc(c.key)}">`}
+   <label style="display:block;font-size:12px;color:var(--mu);margin:8px 0 3px">同步代碼 / 配對密碼</label>
+   <input id="sy-c" class="inp" style="width:100%" placeholder="例如：strider-myname-2026" value="${esc(c.code)}">
+   <div class="sec"><button class="btn p" onclick="saveSync()">儲存並同步</button><button class="btn" onclick="initDb(true)">立即同步</button></div>
+   <div class="sec"><button class="btn" onclick="lockDevice()">鎖定此裝置（重新輸入密碼）</button></div></div>`;
+}
+function saveSync(){
+  const u=document.getElementById('sy-u'),k=document.getElementById('sy-k'),cdEl=document.getElementById('sy-c');
+  const prev=getSyncCfg();
+  const cfg={url:u?u.value.trim():prev.url,key:k?k.value.trim():prev.key,code:cdEl?cdEl.value.trim():''};
+  saveSyncCfg(cfg);render();
+  if(cfg.url&&cfg.key&&cfg.code)initDb(true);
+  else{setStatus('local');toast('已儲存設定');}
+}
+
+let pinBuf='';
+const isUnlocked=()=>{try{return localStorage.getItem(UNLOCK_KEY)==='1';}catch(e){return false;}};
+function initPwaIcon(){
+  try{
+    const cv=document.createElement('canvas');cv.width=180;cv.height=180;const x=cv.getContext('2d');
+    x.fillStyle='#0a0b0d';x.fillRect(0,0,180,180);
+    x.strokeStyle='#272b33';x.lineWidth=4;x.strokeRect(14,14,152,152);
+    x.fillStyle='#ff5a1f';x.beginPath();x.moveTo(98,36);x.lineTo(52,98);x.lineTo(88,98);x.lineTo(78,144);x.lineTo(128,82);x.lineTo(92,82);x.closePath();x.fill();
+    const png=cv.toDataURL('image/png');
+    const ap=document.getElementById('apple-icon');if(ap)ap.href=png;
+    const mf={name:'STRIDER LOG',short_name:'STRIDER',start_url:'.',display:'standalone',background_color:'#0a0b0d',theme_color:'#0a0b0d',icons:[{src:png,sizes:'180x180',type:'image/png'}]};
+    const ml=document.createElement('link');ml.rel='manifest';ml.href=URL.createObjectURL(new Blob([JSON.stringify(mf)],{type:'application/json'}));
+    document.head.appendChild(ml);
+  }catch(e){}
+}
+function renderPin(){
+  const d=document.getElementById('pin-d');if(!d)return;
+  d.innerHTML=pinBuf?Array.from({length:pinBuf.length},()=>'<i></i>').join(''):'<span style="font-size:14px;color:var(--mu);letter-spacing:2px">••••</span>';
+}
+function pinKey(k){if(pinBuf.length>=12)return;pinBuf+=k;document.getElementById('pin-err').textContent='';renderPin();if(APP_PIN&&pinBuf.length===APP_PIN.length)pinSubmit();}
+function pinDel(){pinBuf=pinBuf.slice(0,-1);renderPin();}
+function pinClr(){pinBuf='';document.getElementById('pin-err').textContent='';renderPin();}
+function pinErr(msg){
+  const d=document.getElementById('pin-d');d.classList.remove('shk');void d.offsetWidth;d.classList.add('shk');
+  document.getElementById('pin-err').textContent=msg;pinBuf='';renderPin();
+}
+function pinSubmit(){
+  if(!pinBuf){pinErr('請輸入密碼');return;}
+  if(APP_PIN&&pinBuf!==APP_PIN){pinErr('密碼錯誤');return;}
+  try{localStorage.setItem(UNLOCK_KEY,'1');}catch(e){}
+  const c=getSyncCfg();
+  if(!c.code){saveSyncCfg({url:c.url,key:c.key,code:pinBuf});}
+  pinBuf='';renderPin();
+  document.getElementById('lock').classList.remove('on');
+  render();initDb(false);
+}
+function lockDevice(){
+  try{localStorage.removeItem(UNLOCK_KEY);}catch(e){}
+  pinBuf='';document.getElementById('pin-err').textContent='';renderPin();
+  document.getElementById('lock').classList.add('on');
+}
+
+initPwaIcon();
+setStatus('local');render();
+if(isUnlocked()){document.getElementById('lock').classList.remove('on');setTimeout(()=>{initDb(false);},200);}
+else{renderPin();document.getElementById('lock').classList.add('on');}
+document.addEventListener&&document.addEventListener('visibilitychange',()=>{if(!document.hidden&&isUnlocked())initDb(false);});
+window.addEventListener&&window.addEventListener('focus',()=>{if(isUnlocked())initDb(false);});
+</script>
+</body>
+</html>
